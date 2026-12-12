@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrueCost Home｜買房全週期現金流與總成本模擬器</title>
+  <meta name="description" content="2026 台灣買房真實現金需求試算：頭期款、仲介費、契稅代書費、銀行鑑價落差、預售屋三階段付款、裝潢家電，一次算清楚。">
+  <meta property="og:title" content="TrueCost Home｜買房全週期現金流與總成本模擬器">
+  <meta property="og:description" content="買房要準備的錢，絕對不只頭期款。輸入總價與坪數，立即算出交屋入住前的真實現金需求。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231e3a8a'/><path d='M8 15l8-7 8 7v9H8z' fill='white'/><rect x='14' y='18' width='4' height='6' fill='%231e3a8a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo"><i data-lucide="house"></i></div>
+        <div>
+          <div class="brand-name">TrueCost Home</div>
+          <div class="brand-sub">買房全週期現金流與總成本模擬器・2026 台灣版</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-share"><i data-lucide="link"></i><span>分享試算</span></button>
+        <button type="button" class="btn btn-primary" id="btn-demo"><i data-lucide="rotate-ccw"></i><span>雙北首購範例（1,800 萬 / 20 坪）</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>買房要準備的錢，<span>絕對不只頭期款。</span></h1>
+    <p>從斡旋、簽約、銀行鑑價到裝潢入住，一次算清楚你真正需要的現金，避免交屋前才發現資金斷鏈。</p>
+  </section>
+
+  <main class="layout">
+    <!-- ========== 輸入面板 ========== -->
+    <aside class="panel" id="input-panel" aria-label="試算條件">
+      <section class="panel-section">
+        <h2 class="panel-title"><i data-lucide="building"></i>物件條件</h2>
+
+        <div class="field">
+          <div class="field-head"><span class="field-label">購屋類型</span></div>
+          <div data-slot="type"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-price">房屋成交總價</label>
+            <output class="field-value" data-for="price"></output>
+          </div>
+          <input type="range" id="in-price" data-key="price">
+          <div class="range-scale"><span>500 萬</span><span>5,000 萬</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-ping">室內實坪 <small>不含公設、車位</small></label>
+            <output class="field-value" data-for="ping"></output>
+          </div>
+          <input type="range" id="in-ping" data-key="ping">
+          <div class="range-scale"><span>10 坪</span><span>60 坪</span></div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-title"><i data-lucide="badge-check"></i>買方身份與貸款</h2>
+
+        <div class="field">
+          <div class="field-head"><span class="field-label">買方身份 <small>央行第七波限貸令</small></span></div>
+          <div data-slot="buyer"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-label">寬限期</span></div>
+          <div data-slot="graceYears"></div>
+          <p class="field-hint" data-hint="grace"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-valuation">銀行鑑價成數 <small>鑑價 ÷ 成交價</small></label>
+            <output class="field-value" data-for="valuationPct"></output>
+          </div>
+          <input type="range" id="in-valuation" data-key="valuationPct">
+          <div class="range-scale"><span>80% 保守</span><span>100% 足額</span></div>
+          <p class="field-hint" data-hint="valuation"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-rate">房貸利率</label>
+            <output class="field-value" data-for="rate"></output>
+          </div>
+          <input type="range" id="in-rate" data-key="rate">
+          <div class="range-scale"><span>1.50%</span><span>4.00%</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-label">貸款年限</span></div>
+          <div data-slot="termYears"></div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-title"><i data-lucide="receipt-text"></i>費用與裝潢</h2>
+
+        <div class="field" data-field="agentPct">
+          <div class="field-head">
+            <label class="field-label" for="in-agent">買方仲介費</label>
+            <output class="field-value" data-for="agentPct"></output>
+          </div>
+          <input type="range" id="in-agent" data-key="agentPct">
+          <div class="range-scale"><span>0%</span><span>2%</span></div>
+          <p class="field-hint" data-hint="agentPct"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-label">裝潢與家電等級</span></div>
+          <div data-slot="renoTier"></div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-title"><i data-lucide="piggy-bank"></i>家庭財務</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-income">家庭月收入</label>
+            <output class="field-value" data-for="income"></output>
+          </div>
+          <input type="range" id="in-income" data-key="income">
+          <div class="range-scale"><span>3 萬</span><span>50 萬</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="in-savings">可動用存款 / 資金</label>
+            <output class="field-value" data-for="savings"></output>
+          </div>
+          <input type="range" id="in-savings" data-key="savings">
+          <div class="range-scale"><span>0 萬</span><span>3,000 萬</span></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ========== 結果儀表板 ========== -->
+    <section class="results" aria-live="polite">
+      <div class="hero-grid" id="hero-cards"></div>
+      <div id="cash-gap"></div>
+      <div class="card" id="breakdown"></div>
+      <div class="card" id="presale-stages" hidden></div>
+      <div class="card" id="timeline"></div>
+    </section>
+  </main>
+
+  <a href="#hero-cards" class="mobile-bar" id="mobile-bar" aria-label="查看試算結果"></a>
+
+  <footer class="footer">
+    <p>本工具為估算性質，實際貸款成數、利率與稅費以銀行核貸、代書及主管機關公告為準。限貸條件依 2026 年央行第七波信用管制假設設定。</p>
+    <p>© 2026 TrueCost Home</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/core/calculator.js"></script>
+  <script src="js/data/timelines.js"></script>
+  <script src="js/components/inputPanel.js"></script>
+  <script src="js/components/heroCards.js"></script>
+  <script src="js/components/cashGap.js"></script>
+  <script src="js/components/breakdown.js"></script>
+  <script src="js/components/presaleStages.js"></script>
+  <script src="js/components/processTimeline.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
